@@ -448,13 +448,6 @@ html[lang="en"] .fr {
   gap: 1rem;
   align-items: baseline;
 }
-.star-card h3 .p {
-  font-family: var(--body);
-  font-weight: 700;
-  font-size: 1.15rem;
-  white-space: nowrap;
-  color: var(--ketchup);
-}
 
 .chips {
   position: sticky;
@@ -508,9 +501,8 @@ html[lang="en"] .fr {
 }
 .item {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  column-gap: 0.7rem;
-  align-items: baseline;
+  grid-template-columns: 1fr;
+  row-gap: 0.25rem;
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--line);
 }
@@ -518,15 +510,6 @@ html[lang="en"] .fr {
   font-weight: 700;
   font-size: 1.1rem;
   grid-column: 1;
-}
-.item .dots {
-  border-bottom: 2px dotted #b9b3aa;
-  transform: translateY(-0.3em);
-}
-.item .p {
-  font-weight: 700;
-  font-size: 1.1rem;
-  white-space: nowrap;
 }
 .item .d {
   grid-column: 1/-1;

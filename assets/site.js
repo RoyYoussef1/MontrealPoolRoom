@@ -1,57 +1,54 @@
 const t = (fr, en) => `<span class="fr">${fr}</span><span class="en">${en ?? fr}</span>`;
-const price = n => n == null
-  ? t('au comptoir', 'ask at counter')
-  : t(n.toFixed(2).replace('.', ',') + ' $', '$' + n.toFixed(2));
 
 const MENU = [
   { id:'hotdogs', fr:'Hot-dogs', en:'Hot dogs', items:[
-    { fr:'Hot-dog steamé', en:'Steamed hot dog', p:3.89, fav:true,
+    { fr:'Hot-dog steamé', en:'Steamed hot dog', fav:true,
       dfr:'Saucisse et pain cuits à la vapeur. Demandez-le all-dressed.', den:'Steamed frank in a soft steamed bun. Ask for it all-dressed.' },
-    { fr:'Hot-dog toasté', en:'Toasted hot dog', p:4.49,
+    { fr:'Hot-dog toasté', en:'Toasted hot dog',
       dfr:'Saucisse grillée dans un pain toasté.', den:'Grilled frank in a toasted bun.' },
-    { fr:'Hot-dog Michigan', en:'Michigan hot dog', p:5.29,
+    { fr:'Hot-dog Michigan', en:'Michigan hot dog',
       dfr:'Nappé de sauce à la viande.', den:'Topped with meat sauce.' },
-    { fr:'Pogo', en:'Pogo', p:5.29,
+    { fr:'Pogo', en:'Pogo',
       dfr:'Saucisse en pâte de maïs, sur bâton.', den:'Corn-battered frank on a stick.' },
   ]},
   { id:'trios', fr:'Trios', en:'Trios',
     nfr:'Tous les trios incluent une boisson gazeuse en canette (355 ml).', nen:'Every trio includes a can of pop (355 ml).',
     items:[
-    { num:1,  fr:'1 steamé, frites',        en:'1 steamie, fries',          p:12.29 },
-    { num:2,  fr:'1 steamé, poutine',       en:'1 steamie, poutine',        p:17.99 },
-    { num:3,  fr:'2 steamés, frites',       en:'2 steamies, fries',         p:15.99 },
-    { num:4,  fr:'2 steamés, poutine',      en:'2 steamies, poutine',       p:21.49, fav:true },
-    { num:5,  fr:'2 toastés, frites',       en:'2 toasted dogs, fries',     p:16.99 },
-    { num:7,  fr:'Hamburger, poutine',      en:'Hamburger, poutine',        p:21.99 },
-    { num:8,  fr:'Hamburger, frites',       en:'Hamburger, fries',          p:16.99 },
-    { num:9,  fr:'Cheeseburger, poutine',   en:'Cheeseburger, poutine',     p:22.99 },
-    { num:10, fr:'Cheeseburger, frites',    en:'Cheeseburger, fries',       p:18.99 },
-    { num:11, fr:'Burger au poulet, poutine', en:'Chicken burger, poutine', p:21.99 },
+    { num:1,  fr:'1 steamé, frites',        en:'1 steamie, fries' },
+    { num:2,  fr:'1 steamé, poutine',       en:'1 steamie, poutine' },
+    { num:3,  fr:'2 steamés, frites',       en:'2 steamies, fries' },
+    { num:4,  fr:'2 steamés, poutine',      en:'2 steamies, poutine', fav:true },
+    { num:5,  fr:'2 toastés, frites',       en:'2 toasted dogs, fries' },
+    { num:7,  fr:'Hamburger, poutine',      en:'Hamburger, poutine' },
+    { num:8,  fr:'Hamburger, frites',       en:'Hamburger, fries' },
+    { num:9,  fr:'Cheeseburger, poutine',   en:'Cheeseburger, poutine' },
+    { num:10, fr:'Cheeseburger, frites',    en:'Cheeseburger, fries' },
+    { num:11, fr:'Burger au poulet, poutine', en:'Chicken burger, poutine' },
   ]},
   { id:'poutines', fr:'Poutines', en:'Poutines', items:[
-    { fr:'Poutine', en:'Poutine', p:12.29, fav:true,
+    { fr:'Poutine', en:'Poutine', fav:true,
       dfr:'Frites, fromage en grains, sauce brune.', den:'Fries, cheese curds, brown gravy.' },
-    { fr:'Grande poutine', en:'Large poutine', p:17.99,
+    { fr:'Grande poutine', en:'Large poutine',
       dfr:'La même, en format à partager.', den:'Same thing, sized for sharing.' },
-    { fr:'Poutine italienne', en:'Italian poutine', p:null,
+    { fr:'Poutine italienne', en:'Italian poutine',
       dfr:'Frites, fromage en grains, sauce à la viande.', den:'Fries, cheese curds, meat sauce.' },
-    { fr:'Poutine hot-dog', en:'Hot dog poutine', p:null,
+    { fr:'Poutine hot-dog', en:'Hot dog poutine',
       dfr:'Notre poutine, garnie de saucisse.', den:'Our poutine, topped with sliced franks.' },
   ]},
   { id:'burgers', fr:'Hamburgers', en:'Burgers', items:[
-    { fr:'Hamburger', en:'Hamburger', p:9.29,
+    { fr:'Hamburger', en:'Hamburger',
       dfr:'Bœuf, laitue, tomate, pain au sésame.', den:'Beef patty, lettuce, tomato, sesame bun.' },
-    { fr:'Cheeseburger', en:'Cheeseburger', p:10.99,
+    { fr:'Cheeseburger', en:'Cheeseburger',
       dfr:'Bœuf, fromage, laitue, tomate, cornichons.', den:'Beef patty, cheese, lettuce, tomato, pickles.' },
-    { fr:'Burger au poulet', en:'Chicken burger', p:9.99 },
+    { fr:'Burger au poulet', en:'Chicken burger' },
   ]},
   { id:'sides', fr:'Frites et à-côtés', en:'Fries and sides', items:[
-    { fr:'Frites', en:'Fries', p:5.59,
+    { fr:'Frites', en:'Fries',
       dfr:'Coupées à la main, avec la pelure.', den:'Hand-cut, skin on.' },
-    { fr:"Rondelles d'oignon", en:'Onion rings', p:5.99 },
+    { fr:"Rondelles d'oignon", en:'Onion rings' },
   ]},
   { id:'drinks', fr:'Breuvages', en:'Drinks', items:[
-    { fr:'Boisson gazeuse en canette (355 ml)', en:'Can of pop (355 ml)', p:null },
+    { fr:'Boisson gazeuse en canette (355 ml)', en:'Can of pop (355 ml)' },
   ]},
 ];
 
@@ -73,14 +70,11 @@ if (document.getElementById('board')) {
       ${c.items.map(i => `
         <div class="item">
           <span class="n">${i.num ? `<span class="num">${i.num}</span>` : ''}${t(i.fr, i.en)}${i.fav ? `<span class="fav">${t('Le classique', 'House classic')}</span>` : ''}</span>
-          <span class="dots" aria-hidden="true"></span>
-          <span class="p">${price(i.p)}</span>
           ${i.dfr ? `<span class="d">${t(i.dfr, i.den)}</span>` : ''}
         </div>`).join('')}
     </section>`).join('');
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }
-document.querySelectorAll('[data-price]').forEach(el => el.innerHTML = price(+el.dataset.price));
 
 const rail = document.getElementById('rail');
 if (rail) {
